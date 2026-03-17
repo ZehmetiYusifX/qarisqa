@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="az" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qarışqa Yükdaşıma — Premium Demo</title>
+  <meta name="description" content="Qarışqa Yükdaşıma üçün premium, açıq tonlu və Azərbaycan bazarına uyğun demo veb sayt. Mebel daşınması, ev və ofis köçürülməsi, təmizlik xidməti." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              yellow: '#F4D84A',
+              softYellow: '#FFF7CC',
+              cream: '#FFFDF5',
+              white: '#FFFFFF',
+              text: '#1B1E28',
+              muted: '#667085',
+              line: '#ECEFF5',
+              panel: '#FFFFFF'
+            }
+          },
+          boxShadow: {
+            soft: '0 20px 60px rgba(16, 24, 40, 0.08)',
+            card: '0 10px 30px rgba(16, 24, 40, 0.08)',
+            glow: '0 12px 35px rgba(244, 216, 74, 0.35)'
+          },
+          keyframes: {
+            floaty: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' }
+            },
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(28px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            },
+            pulseSoft: {
+              '0%, 100%': { boxShadow: '0 0 0 0 rgba(244, 216, 74, 0.35)' },
+              '50%': { boxShadow: '0 0 0 16px rgba(244, 216, 74, 0)' }
+            }
+          },
+          animation: {
+            floaty: 'floaty 5s ease-in-out infinite',
+            fadeUp: 'fadeUp 0.8s ease forwards',
+            pulseSoft: 'pulseSoft 2.8s infinite'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root{
+      --bg1:#fffdf5;
+      --bg2:#ffffff;
+      --line:#eceff5;
+      --text:#1b1e28;
+      --muted:#667085;
+      --yellow:#f4d84a;
+      --yellow-soft:#fff7cc;
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family: Inter, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(244,216,74,0.24), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(244,216,74,0.16), transparent 24%),
+        linear-gradient(180deg, #fffdf5 0%, #ffffff 38%, #fffef9 100%);
+    }
+    .glass{
+      background: rgba(255,255,255,0.84);
+      backdrop-filter: blur(14px);
+    }
+    .hero-grid{
+      background-image:
+        linear-gradient(rgba(27,30,40,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27,30,40,0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .text-gradient{
+      background: linear-gradient(90deg, #1b1e28 0%, #a88a00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .reveal{
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .75s ease, transform .75s ease;
+    }
+    .reveal.show{
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hover-lift{
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .hover-lift:hover{
+      transform: translateY(-6px);
+    }
+    .ticker{
+      overflow: hidden;
+      position: relative;
+      white-space: nowrap;
+    }
+    .ticker-track{
+      display: inline-flex;
+      gap: 48px;
+      min-width: 200%;
+      animation: marquee 22s linear infinite;
+    }
+    @keyframes marquee{
+      from{ transform: translateX(0); }
+      to{ transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce){
+      .ticker-track, .animate-floaty, .animate-pulseSoft { animation: none !important; }
+      .reveal{ opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-brand-line/70 bg-white/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <a href="#hero" class="flex items-center gap-3">
+        <div class="flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl bg-brand-yellow shadow-glow">
+          <img src="qarisqa.jpeg" alt="Qarışqa Yükdaşıma loqosu" class="h-10 w-10 object-contain" />
+        </div>
+        <div>
+          <div class="text-base font-extrabold tracking-wide text-brand-text">Qarışqa Yükdaşıma</div>
+          <div class="text-xs text-brand-muted">Mebel daşınması • Köçürülmə • Təmizlik xidməti</div>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-8 md:flex">
+        <a href="#services" class="text-sm text-brand-text/80 transition hover:text-black">Xidmətlər</a>
+        <a href="#process" class="text-sm text-brand-text/80 transition hover:text-black">Necə işləyirik</a>
+        <a href="#pricing" class="text-sm text-brand-text/80 transition hover:text-black">Qiymətlər</a>
+        <a href="#faq" class="text-sm text-brand-text/80 transition hover:text-black">Suallar</a>
+        <a href="#contact" class="rounded-full bg-brand-yellow px-5 py-3 text-sm font-bold text-black transition hover:scale-[1.02]">Qiymət al</a>
+      </nav>
+
+      <button id="menuBtn" class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-brand-line bg-white md:hidden">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-brand-text" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden border-t border-brand-line bg-white px-4 py-4 md:hidden">
+      <div class="flex flex-col gap-3">
+        <a href="#services" class="rounded-xl px-3 py-2 text-brand-text/80 hover:bg-brand-softYellow">Xidmətlər</a>
+        <a href="#process" class="rounded-xl px-3 py-2 text-brand-text/80 hover:bg-brand-softYellow">Necə işləyirik</a>
+        <a href="#pricing" class="rounded-xl px-3 py-2 text-brand-text/80 hover:bg-brand-softYellow">Qiymətlər</a>
+        <a href="#faq" class="rounded-xl px-3 py-2 text-brand-text/80 hover:bg-brand-softYellow">Suallar</a>
+        <a href="#contact" class="mt-2 rounded-xl bg-brand-yellow px-4 py-3 text-center font-bold text-black">Pulsuz qiymət təklifi al</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="relative overflow-hidden pt-32">
+      <div class="hero-grid absolute inset-0 opacity-60"></div>
+      <div class="absolute -left-10 top-16 h-64 w-64 rounded-full bg-brand-yellow/30 blur-3xl"></div>
+      <div class="absolute right-0 top-28 h-80 w-80 rounded-full bg-yellow-100 blur-3xl"></div>
+
+      <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:pb-24">
+        <div class="reveal">
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-yellow-200 bg-brand-softYellow px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-amber-800">
+            Bakı və ətraf ərazilər üzrə xidmət
+          </div>
+          <h1 class="max-w-2xl text-4xl font-black leading-tight sm:text-5xl lg:text-7xl">
+            Köçmək çətin olmasın, <span class="text-gradient">biz hər şeyi rahatlaşdıraq.</span>
+          </h1>
+          <p class="mt-6 max-w-xl text-base leading-8 text-brand-muted sm:text-lg">
+            Qarışqa Yükdaşıma Bakıda və ətraf ərazilərdə mebel daşınması, ev və ofis köçürülməsi, həmçinin köçdən əvvəl və sonra təmizlik xidməti göstərir. Sürətli cavab, səliqəli iş və münasib yanaşma.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-4 sm:flex-row">
+            <a href="#contact" class="rounded-full bg-brand-yellow px-7 py-4 text-center font-bold text-black shadow-glow transition hover:-translate-y-0.5">Pulsuz qiymət al</a>
+            <a href="#pricing" class="rounded-full border border-brand-line bg-white px-7 py-4 text-center font-semibold text-brand-text transition hover:bg-brand-softYellow">Paketlərə bax</a>
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-3 text-sm">
+            <span class="rounded-full border border-brand-line bg-white px-4 py-2 text-brand-muted">Şəffaf qiymətləndirmə</span>
+            <span class="rounded-full border border-brand-line bg-white px-4 py-2 text-brand-muted">Mebel sökülməsi və yığılması</span>
+            <span class="rounded-full border border-brand-line bg-white px-4 py-2 text-brand-muted">WhatsApp ilə sürətli sifariş</span>
+          </div>
+
+          <div class="mt-10 grid max-w-xl grid-cols-2 gap-4 sm:grid-cols-3">
+            <div class="glass rounded-3xl border border-brand-line p-5 shadow-card">
+              <div class="text-2xl font-extrabold text-amber-700">7/7</div>
+              <div class="mt-1 text-sm text-brand-muted">Əlaqə və sifariş</div>
+            </div>
+            <div class="glass rounded-3xl border border-brand-line p-5 shadow-card">
+              <div class="text-2xl font-extrabold text-amber-700">1 saat</div>
+              <div class="mt-1 text-sm text-brand-muted">Orta geri dönüş</div>
+            </div>
+            <div class="glass rounded-3xl border border-brand-line p-5 shadow-card col-span-2 sm:col-span-1">
+              <div class="text-2xl font-extrabold text-amber-700">Təmiz</div>
+              <div class="mt-1 text-sm text-brand-muted">Səliqəli təhvil</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative reveal">
+          <div class="absolute -left-4 top-10 hidden rounded-3xl border border-yellow-200 bg-white px-5 py-4 shadow-soft lg:block animate-floaty">
+            <div class="text-sm text-brand-muted">Ən çox tələb olunan</div>
+            <div class="font-bold">2 otaqlı ev köçürülməsi</div>
+          </div>
+
+          <div class="glass relative overflow-hidden rounded-[2rem] border border-brand-line p-4 shadow-soft">
+            <div class="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-yellow-100 to-transparent"></div>
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80" alt="Qarışqa Yükdaşıma xidməti" class="h-[520px] w-full rounded-[1.5rem] object-cover" />
+
+            <div class="absolute bottom-8 left-8 right-8 grid gap-4 sm:grid-cols-2">
+              <div class="rounded-2xl border border-white/70 bg-white/90 p-5 backdrop-blur-xl">
+                <div class="text-sm text-brand-muted">Əsas xidmət</div>
+                <div class="mt-2 text-xl font-bold text-brand-text">Mebel daşınması</div>
+                <div class="mt-2 text-sm text-brand-muted">Qablaşdırma, daşıma, yerləşdirmə.</div>
+              </div>
+              <div class="rounded-2xl border border-white/70 bg-white/90 p-5 backdrop-blur-xl">
+                <div class="text-sm text-brand-muted">Əlavə xidmət</div>
+                <div class="mt-2 text-xl font-bold text-brand-text">Köçdən sonra təmizlik</div>
+                <div class="mt-2 text-sm text-brand-muted">Mənzil və ofis üçün rahat həll.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-y border-brand-line bg-white/70 py-4">
+      <div class="ticker mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="ticker-track text-sm font-medium text-brand-muted">
+          <span>Bakı daxilində xidmət</span>
+          <span>Yasamal • Nərimanov • Xətai • Binəqədi • Nəsimi</span>
+          <span>Ev köçürülməsi</span>
+          <span>Ofis köçürülməsi</span>
+          <span>Mebel daşınması</span>
+          <span>Təmizlik xidməti</span>
+          <span>Bakı daxilində xidmət</span>
+          <span>Yasamal • Nərimanov • Xətai • Binəqədi • Nəsimi</span>
+          <span>Ev köçürülməsi</span>
+          <span>Ofis köçürülməsi</span>
+          <span>Mebel daşınması</span>
+          <span>Təmizlik xidməti</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="max-w-2xl reveal">
+        <div class="mb-3 text-sm font-bold uppercase tracking-[0.25em] text-amber-700">Xidmətlərimiz</div>
+        <h2 class="text-3xl font-black sm:text-4xl">Azərbaycan bazarına uyğun, aydın və etibarlı təqdimat</h2>
+        <p class="mt-4 text-brand-muted">
+          Müştərinin ən çox soruşduğu xidmətləri ön plana çıxardıq: mebel daşınması, ev/ofis köçürülməsi və təmizlik. Mətnlər daha sadə, daha satış yönümlü və yerli istifadəçi vərdişlərinə uyğun hazırlandı.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-6 lg:grid-cols-3">
+        <article class="reveal hover-lift rounded-[1.75rem] border border-brand-line bg-white p-7 shadow-card">
+          <div class="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-softYellow text-black">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M7 7V5a2 2 0 012-2h6a2 2 0 012 2v2m-9 4h8m-9 4h5M5 21h14a2 2 0 002-2V7H3v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold">Mebel daşınması</h3>
+          <p class="mt-3 text-brand-muted">Divan, yataq, dolab, masa, məişət əşyaları və digər mebellərin təhlükəsiz daşınması.</p>
+          <ul class="mt-5 space-y-3 text-sm text-brand-muted">
+            <li>• Qoruyucu qablaşdırma</li>
+            <li>• Mərtəbə və lift vəziyyətinə uyğun həll</li>
+            <li>• Sökülmə və yığılma xidməti</li>
+          </ul>
+        </article>
+
+        <article class="reveal hover-lift rounded-[1.75rem] border border-brand-line bg-white p-7 shadow-card">
+          <div class="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-softYellow text-black">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 10h18M7 15h1m4 0h5M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold">Ev və ofis köçürülməsi</h3>
+          <p class="mt-3 text-brand-muted">Kiçik mənzildən böyük ofisə qədər planlı və vaxtında köçürülmə xidməti.</p>
+          <ul class="mt-5 space-y-3 text-sm text-brand-muted">
+            <li>• Ünvan üzrə əvvəlcədən qiymətləndirmə</li>
+            <li>• Həssas əşyalar üçün diqqətli yanaşma</li>
+            <li>• Bakı daxili və yaxın ərazilər</li>
+          </ul>
+        </article>
+
+        <article class="reveal hover-lift rounded-[1.75rem] border border-brand-line bg-white p-7 shadow-card">
+          <div class="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-softYellow text-black">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold">Təmizlik xidməti</h3>
+          <p class="mt-3 text-brand-muted">Köçdən əvvəl və ya sonra mənzil, ev və ofislər üçün peşəkar təmizlik xidməti.</p>
+          <ul class="mt-5 space-y-3 text-sm text-brand-muted">
+            <li>• Dərin təmizlik</li>
+            <li>• Mətbəx və sanitar qovşaqlar</li>
+            <li>• Təhviliyə hazır görünüş</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="process" class="bg-white/70 py-20 border-y border-brand-line">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div class="reveal">
+            <div class="mb-3 text-sm font-bold uppercase tracking-[0.25em] text-amber-700">Necə işləyirik</div>
+            <h2 class="text-3xl font-black sm:text-4xl">3 addımda sifariş verin</h2>
+          </div>
+          <p class="max-w-xl text-brand-muted reveal">Azərbaycan bazarında istifadəçilər qısa və rahat proses istəyir. Ona görə müraciət, qiymət və xidmət mərhələləri maksimum sadə göstərildi.</p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          <div class="reveal rounded-[1.75rem] border border-brand-line bg-white p-7 shadow-card hover-lift">
+            <div class="text-5xl font-black text-amber-700">01</div>
+            <h3 class="mt-5 text-xl font-bold">Yazın və ya zəng edin</h3>
+            <p class="mt-3 text-brand-muted">WhatsApp, telefon və ya forma ilə ünvanı və xidmət növünü göndərin.</p>
+          </div>
+          <div class="reveal rounded-[1.75rem] border border-brand-line bg-white p-7 shadow-card hover-lift">
+            <div class="text-5xl font-black text-amber-700">02</div>
+            <h3 class="mt-5 text-xl font-bold">Qiymət təklifi alın</h3>
+            <p class="mt-3 text-brand-muted">Əşyaların həcmi, mərtəbə və məsafəyə görə sizə uyğun qiymət təqdim edilir.</p>
+          </div>
+          <div class="reveal rounded-[1.75rem] border border-brand-line bg-white p-7 shadow-card hover-lift">
+            <div class="text-5xl font-black text-amber-700">03</div>
+            <h3 class="mt-5 text-xl font-bold">Komanda işi tamamlasın</h3>
+            <p class="mt-3 text-brand-muted">Əşyalar daşınır, istəyə görə yığılır və əlavə olaraq təmizlik xidməti göstərilir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+        <div class="reveal">
+          <div class="mb-3 text-sm font-bold uppercase tracking-[0.25em] text-amber-700">Niyə bizi seçirlər</div>
+          <h2 class="text-3xl font-black sm:text-4xl">Daha açıq rənglər, daha rahat oxunuş, daha çox etibar</h2>
+          <div class="mt-8 grid gap-5 sm:grid-cols-2">
+            <div class="rounded-3xl border border-brand-line bg-white p-6 shadow-card">
+              <h3 class="text-lg font-bold">Şəffaf danışıq</h3>
+              <p class="mt-2 text-sm leading-7 text-brand-muted">Müştəri ilə əvvəlcədən şərtləri aydın danışan yanaşma.</p>
+            </div>
+            <div class="rounded-3xl border border-brand-line bg-white p-6 shadow-card">
+              <h3 class="text-lg font-bold">Mobilə uyğun dizayn</h3>
+              <p class="mt-2 text-sm leading-7 text-brand-muted">Telefondan baxan istifadəçilər üçün böyük və rahat düymələr.</p>
+            </div>
+            <div class="rounded-3xl border border-brand-line bg-white p-6 shadow-card">
+              <h3 class="text-lg font-bold">Satış yönümlü mətnlər</h3>
+              <p class="mt-2 text-sm leading-7 text-brand-muted">Yerində, sadə və Azərbaycan bazarına uyğun ifadələr.</p>
+            </div>
+            <div class="rounded-3xl border border-brand-line bg-white p-6 shadow-card">
+              <h3 class="text-lg font-bold">Yumşaq animasiyalar</h3>
+              <p class="mt-2 text-sm leading-7 text-brand-muted">Səhifəni canlı göstərir, amma istifadəni çətinləşdirmir.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal rounded-[2rem] border border-brand-line bg-white p-8 shadow-soft">
+          <div class="grid grid-cols-2 gap-5">
+            <div class="rounded-3xl border border-brand-line bg-brand-cream p-6 text-center">
+              <div class="text-4xl font-black text-amber-700">500+</div>
+              <div class="mt-2 text-sm text-brand-muted">Tamamlanmış sifariş</div>
+            </div>
+            <div class="rounded-3xl border border-brand-line bg-brand-cream p-6 text-center">
+              <div class="text-4xl font-black text-amber-700">98%</div>
+              <div class="mt-2 text-sm text-brand-muted">Məmnuniyyət göstəricisi</div>
+            </div>
+            <div class="rounded-3xl border border-brand-line bg-brand-cream p-6 text-center">
+              <div class="text-4xl font-black text-amber-700">Bakı</div>
+              <div class="mt-2 text-sm text-brand-muted">Əsas xidmət zonası</div>
+            </div>
+            <div class="rounded-3xl border border-brand-line bg-brand-cream p-6 text-center">
+              <div class="text-4xl font-black text-amber-700">Sürətli</div>
+              <div class="mt-2 text-sm text-brand-muted">Geri dönüş və iş planı</div>
+            </div>
+          </div>
+          <div class="mt-6 rounded-3xl border border-yellow-200 bg-brand-softYellow p-5 text-sm leading-7 text-amber-900">
+            Demo məqsədli rəqəmlərdir. Real saytda bunları həqiqi statistika, real telefon nömrəsi, WhatsApp linki və xidmət əraziləri ilə əvəz etmək lazımdır.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="border-y border-brand-line bg-white/70 py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center reveal">
+          <div class="mb-3 text-sm font-bold uppercase tracking-[0.25em] text-amber-700">Qiymət paketləri</div>
+          <h2 class="text-3xl font-black sm:text-4xl">Müştərinin asan seçim etməsi üçün hazırlanıb</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-brand-muted">Buradakı qiymətlər nümunədir. Azərbaycanda istifadəçilər adətən əvvəlcədən təxmini qiymət görmək istəyir, buna görə paket blokları saxlanıldı.</p>
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-3">
+          <div class="reveal rounded-[2rem] border border-brand-line bg-white p-8 shadow-card hover-lift">
+            <div class="text-sm font-bold uppercase tracking-[0.2em] text-brand-muted">Standart</div>
+            <div class="mt-4 text-4xl font-black">149 ₼</div>
+            <p class="mt-3 text-brand-muted">Kiçik həcmli daşınmalar üçün uyğun paket.</p>
+            <ul class="mt-6 space-y-3 text-sm text-brand-muted">
+              <li>• 1 maşın</li>
+              <li>• 2 nəfərlik komanda</li>
+              <li>• Şəhərdaxili xidmət</li>
+            </ul>
+            <a href="#contact" class="mt-8 inline-flex rounded-full border border-brand-line px-5 py-3 font-semibold text-brand-text transition hover:bg-brand-softYellow">Seç</a>
+          </div>
+
+          <div class="reveal relative rounded-[2rem] border border-yellow-300 bg-gradient-to-b from-brand-softYellow to-white p-8 shadow-glow hover-lift">
+            <div class="absolute right-6 top-6 rounded-full bg-brand-yellow px-3 py-1 text-xs font-extrabold uppercase text-black animate-pulseSoft">Populyar</div>
+            <div class="text-sm font-bold uppercase tracking-[0.2em] text-amber-700">Premium</div>
+            <div class="mt-4 text-4xl font-black">249 ₼</div>
+            <p class="mt-3 text-brand-muted">Ən çox seçilən tam xidmət paketi.</p>
+            <ul class="mt-6 space-y-3 text-sm text-brand-muted">
+              <li>• 1 maşın + geniş komanda</li>
+              <li>• Qablaşdırma materialı</li>
+              <li>• Mebel sökülməsi və yığılması</li>
+              <li>• Prioritet xidmət</li>
+            </ul>
+            <a href="#contact" class="mt-8 inline-flex rounded-full bg-brand-yellow px-5 py-3 font-bold text-black transition hover:-translate-y-0.5">Seç</a>
+          </div>
+
+          <div class="reveal rounded-[2rem] border border-brand-line bg-white p-8 shadow-card hover-lift">
+            <div class="text-sm font-bold uppercase tracking-[0.2em] text-brand-muted">Daşınma + Təmizlik</div>
+            <div class="mt-4 text-4xl font-black">349 ₼</div>
+            <p class="mt-3 text-brand-muted">Köç və son təmizlik birlikdə istəyənlər üçün.</p>
+            <ul class="mt-6 space-y-3 text-sm text-brand-muted">
+              <li>• Tam daşınma xidməti</li>
+              <li>• Dərin təmizlik</li>
+              <li>• Təhviliyə hazır görünüş</li>
+            </ul>
+            <a href="#contact" class="mt-8 inline-flex rounded-full border border-brand-line px-5 py-3 font-semibold text-brand-text transition hover:bg-brand-softYellow">Seç</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="mb-10 text-center reveal">
+        <div class="mb-3 text-sm font-bold uppercase tracking-[0.25em] text-amber-700">Müştəri rəyləri</div>
+        <h2 class="text-3xl font-black sm:text-4xl">Yerində və inandırıcı təqdimat</h2>
+      </div>
+
+      <div class="grid gap-6 lg:grid-cols-3">
+        <div class="reveal rounded-[2rem] border border-brand-line bg-white p-7 shadow-card hover-lift">
+          <p class="text-brand-text/80">“Yasamalda köçümüz oldu, komanda vaxtında gəldi və hər şeyi səliqə ilə apardı. Ən vacibi də odur ki, əvvəlcədən danışılan qiymət dəyişmədi.”</p>
+          <div class="mt-5 text-sm font-bold text-amber-700">— Demo müştəri rəyi</div>
+        </div>
+        <div class="reveal rounded-[2rem] border border-brand-line bg-white p-7 shadow-card hover-lift">
+          <p class="text-brand-text/80">“Ofis köçürülməsi üçün aydın danışıq və sürətli təşkilatçılıq lazımdır. Bu sayt üslubu həmin etibarı verir.”</p>
+          <div class="mt-5 text-sm font-bold text-amber-700">— Demo korporativ rəy</div>
+        </div>
+        <div class="reveal rounded-[2rem] border border-brand-line bg-white p-7 shadow-card hover-lift">
+          <p class="text-brand-text/80">“Telefondan baxanda da hər şey aydın görünür. Form rahatdır, düymələr böyükdür, bu da istifadəçiyə rahatlıq verir.”</p>
+          <div class="mt-5 text-sm font-bold text-amber-700">— Demo istifadəçi rəyi</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="border-y border-brand-line bg-white/70 py-20">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center reveal">
+          <div class="mb-3 text-sm font-bold uppercase tracking-[0.25em] text-amber-700">Tez-tez verilən suallar</div>
+          <h2 class="text-3xl font-black sm:text-4xl">Müştərinin ən çox verdiyi suallar</h2>
+        </div>
+
+        <div class="mt-10 space-y-4">
+          <details class="reveal rounded-3xl border border-brand-line bg-white p-6 shadow-card">
+            <summary class="cursor-pointer list-none text-lg font-bold">Qiymət necə hesablanır?</summary>
+            <p class="mt-3 text-brand-muted">Qiymət əsasən əşyaların həcmi, mərtəbə, liftin olub-olmaması, məsafə və əlavə xidmətlərə görə müəyyən edilir.</p>
+          </details>
+          <details class="reveal rounded-3xl border border-brand-line bg-white p-6 shadow-card">
+            <summary class="cursor-pointer list-none text-lg font-bold">Qablaşdırma siz tərəfdən olur?</summary>
+            <p class="mt-3 text-brand-muted">Bəli, ehtiyac olduqda qablaşdırma materialları və mebelin qorunması üçün əlavə hazırlıq təqdim oluna bilər.</p>
+          </details>
+          <details class="reveal rounded-3xl border border-brand-line bg-white p-6 shadow-card">
+            <summary class="cursor-pointer list-none text-lg font-bold">Təmizlik xidməti ayrıca sifariş olunur?</summary>
+            <p class="mt-3 text-brand-muted">Bəli, həm ayrıca, həm də daşınma ilə birlikdə paket şəklində sifariş etmək mümkündür.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="overflow-hidden rounded-[2rem] border border-brand-line bg-white shadow-soft">
+          <div class="grid lg:grid-cols-[0.95fr_1.05fr]">
+            <div class="bg-brand-softYellow p-8 sm:p-10 lg:p-12 reveal">
+              <div class="text-sm font-extrabold uppercase tracking-[0.25em] text-amber-800">Əlaqə və sifariş</div>
+              <h2 class="mt-4 text-3xl font-black sm:text-4xl text-brand-text">Pulsuz qiymət təklifi alın</h2>
+              <p class="mt-4 max-w-md text-amber-900/80">Real layihədə burada aktiv WhatsApp düyməsi, zəng linki və xəritə də yerləşdirilə bilər. Yerli istifadəçilər üçün bu blok xüsusilə vacibdir.</p>
+
+              <div class="mt-8 space-y-4 text-sm font-semibold text-brand-text">
+                <div>📞 +994 50 000 00 00</div>
+                <div>✉️ info@qarisqayukdashima.az</div>
+                <div>📍 Bakı, Azərbaycan</div>
+                <a href="#" class="inline-flex items-center rounded-full bg-green-500 px-5 py-3 font-bold text-white transition hover:scale-[1.02]">WhatsApp ilə yaz</a>
+              </div>
+            </div>
+
+            <div class="p-8 sm:p-10 lg:p-12 reveal">
+              <form class="grid gap-5 md:grid-cols-2">
+                <div>
+                  <label class="mb-2 block text-sm font-semibold text-brand-text/75">Ad və soyad</label>
+                  <input type="text" placeholder="Adınızı yazın" class="w-full rounded-2xl border border-brand-line bg-white px-4 py-3 text-brand-text outline-none transition placeholder:text-brand-muted focus:border-yellow-300 focus:ring-4 focus:ring-yellow-100" />
+                </div>
+                <div>
+                  <label class="mb-2 block text-sm font-semibold text-brand-text/75">Telefon</label>
+                  <input type="text" placeholder="050 000 00 00" class="w-full rounded-2xl border border-brand-line bg-white px-4 py-3 text-brand-text outline-none transition placeholder:text-brand-muted focus:border-yellow-300 focus:ring-4 focus:ring-yellow-100" />
+                </div>
+                <div>
+                  <label class="mb-2 block text-sm font-semibold text-brand-text/75">Xidmət növü</label>
+                  <select class="w-full rounded-2xl border border-brand-line bg-white px-4 py-3 text-brand-text outline-none transition focus:border-yellow-300 focus:ring-4 focus:ring-yellow-100">
+                    <option>Mebel daşınması</option>
+                    <option>Ev / ofis köçürülməsi</option>
+                    <option>Təmizlik xidməti</option>
+                    <option>Kompleks paket</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="mb-2 block text-sm font-semibold text-brand-text/75">Ünvan</label>
+                  <input type="text" placeholder="Məsələn: Yasamal → Xətai" class="w-full rounded-2xl border border-brand-line bg-white px-4 py-3 text-brand-text outline-none transition placeholder:text-brand-muted focus:border-yellow-300 focus:ring-4 focus:ring-yellow-100" />
+                </div>
+                <div class="md:col-span-2">
+                  <label class="mb-2 block text-sm font-semibold text-brand-text/75">Qeyd</label>
+                  <textarea rows="5" placeholder="Əşyaların sayı, mərtəbə, lift olub-olmaması və s." class="w-full rounded-2xl border border-brand-line bg-white px-4 py-3 text-brand-text outline-none transition placeholder:text-brand-muted focus:border-yellow-300 focus:ring-4 focus:ring-yellow-100"></textarea>
+                </div>
+                <div class="md:col-span-2 flex flex-col gap-3 sm:flex-row">
+                  <button type="button" class="rounded-full bg-brand-yellow px-7 py-4 font-bold text-black transition hover:-translate-y-0.5">Qiymət soruş</button>
+                  <a href="#hero" class="rounded-full border border-brand-line px-7 py-4 text-center font-semibold text-brand-text transition hover:bg-brand-softYellow">Yuxarı qayıt</a>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-brand-line bg-white">
+    <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 text-sm text-brand-muted sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+      <div>© 2026 Qarışqa Yükdaşıma — Demo sayt</div>
+      <div class="flex gap-5">
+        <a href="#services" class="hover:text-black">Xidmətlər</a>
+        <a href="#pricing" class="hover:text-black">Qiymətlər</a>
+        <a href="#contact" class="hover:text-black">Əlaqə</a>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#contact" class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-brand-yellow px-5 py-3 font-bold text-black shadow-glow transition hover:scale-[1.02]">
+    Qiymət al
+  </a>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
